@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info:
+  title: Metis by Axilog — Agent Talent Directory & Recruiter API
+  version: 1.0.0
+  description: Connect ChatGPT Custom GPTs to Metis Brain (Axilog Rabat, Est. 2018) to browse subagents, inspect profiles, recruit squads, and load specialist instructions with your API key.
+servers:
+  - url: https://metis.axilog.ai
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []
+paths:
+  /v1/agents:
+    get:
+      operationId: listAgents
+      summary: Liste l'annuaire complet des agents Metis (filtrable par pôle ou recherche)
+      parameters:
+        - name: division
+          in: query
+          schema: { type: string }
+        - name: q
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Liste des profils d'agents
+  /v1/agents/{id}:
+    get:
+      operationId: getAgentProfile
+      summary: Charge la fiche complète et les instructions d'un sous-agent Metis (ex. video, flyer, compta, legal, doctor, prices)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Fiche complète et consignes du sous-agent
+  /v1/squad/recruit:
+    post:
+      operationId: recruitSquad
+      summary: Recrute un ou plusieurs sous-agents dans l'équipe active de l'utilisateur
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agent_ids]
+              properties:
+                agent_ids:
+                  type: array
+                  items: { type: string }
+      responses:
+        '200':
+          description: Équipe mise à jour

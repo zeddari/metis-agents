@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "metis-brain": {
+      "serverUrl": "https://metis.axilog.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_METIS_API_KEY"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@axilog/metis-client",
+  "version": "1.0.0",
+  "description": "Metis by Axilog (Rabat, Est. 2018) — Public Thin Client, Selective Installers & Sovereign Local Stack for 26 AI Agents (Claude, ChatGPT, Antigravity, Cursor, Ollama).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Axilog Rabat <contact@axilog.ai> (https://axilog.ai)",
+  "homepage": "https://metis.axilog.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeddari/metis-agents.git"
+  },
+  "bin": {
+    "metis": "./bin/metis.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "roster": "node bin/metis.mjs roster",
+    "doctor": "node bin/metis.mjs doctor",
+    "scraper:prices": "node tools/price-scraper/morocco-prices.mjs"
+  }
+}

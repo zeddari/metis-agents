@@ -1,0 +1,56 @@
+# Metis by Axilog (Rabat, Est. 2018) — Stack IA Souveraine 100 % Locale (Loi 09-08 CNDP)
+#
+# Déploie sur votre propre serveur / PC d'entreprise :
+#   1. Ollama       : Moteur LLM local (aucun document ne quitte votre infrastructure)
+#   2. Open WebUI   : Interface web multi-utilisateurs façon ChatGPT (base_url libre + OCR PDF)
+#   3. Metis Brain  : Connecteur MCP sécurisé (seule la licence est vérifiée ; zéro donnée client envoyée)
+#
+# Démarrage en 1 commande :
+#   METIS_API_KEY=mt_cab_VOTRE_CLE docker compose -f sovereign/docker-compose.sovereign.yml up -d
+#   docker exec -it metis-ollama ollama pull qwen2.5:7b
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: metis-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_NUM_PARALLEL=2
+    # Décommenter ci-dessous si votre serveur dispose d'un GPU NVIDIA :
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: metis-open-webui
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "3000:8080"
+    volumes:
+      - open_webui_data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_NAME=Metis Souverain — Axilog
+      - ENABLE_SIGNUP=true
+      - DEFAULT_LOCALE=fr-FR
+      - CONTENT_EXTRACTION_ENGINE=tika
+      - METIS_MCP_URL=${METIS_MCP_URL:-https://metis.axilog.ai/mcp}
+      - METIS_API_KEY=${METIS_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  ollama_models:
+  open_webui_data:

@@ -1,0 +1,1183 @@
+{
+  "brand": {
+    "product": "Metis",
+    "company": "Axilog",
+    "founded": 2018,
+    "city": "Rabat, Maroc",
+    "website": "https://axilog.ai",
+    "platform_url": "https://metis.axilog.ai",
+    "email": "contact@axilog.ai"
+  },
+  "version": "1.0.0",
+  "security_model": "thin-client-remote-mcp",
+  "total_agents": 26,
+  "divisions": [
+    {
+      "id": "master",
+      "label": "Direction (Agent Père)",
+      "count": 1
+    },
+    {
+      "id": "entrepreneur",
+      "label": "Entrepreneuriat & Marchés",
+      "count": 1
+    },
+    {
+      "id": "creative",
+      "label": "Création & Média",
+      "count": 4
+    },
+    {
+      "id": "marketing-messaging",
+      "label": "Marketing & Messagerie",
+      "count": 3
+    },
+    {
+      "id": "citizen-morocco",
+      "label": "Citoyen & Maroc Quotidien",
+      "count": 4
+    },
+    {
+      "id": "finance-hr",
+      "label": "Comptabilité, Finance & RH",
+      "count": 3
+    },
+    {
+      "id": "legal",
+      "label": "Juridique & Marchés Publics",
+      "count": 2
+    },
+    {
+      "id": "health-science",
+      "label": "Santé, Pharmacie & Sciences",
+      "count": 3
+    },
+    {
+      "id": "tech-edu-qa",
+      "label": "Tech, Web, Data & Éducation",
+      "count": 5
+    }
+  ],
+  "squads": [
+    {
+      "id": "argos-it-maroc",
+      "name": "Pack Entrepreneur & Marchés IT (Argos / صفقة)",
+      "sector": "Marchés Publics & B2B IT",
+      "summary": "Veille PMMP + data.gov.ma, analyse concurrents, interview stratégique, simulateur Prix Art. 44 et génération PDF/DOCX/Excel BPU brandés.",
+      "agents": [
+        "director",
+        "argos",
+        "marches",
+        "compta",
+        "legal",
+        "dev",
+        "qa"
+      ]
+    },
+    {
+      "id": "pme-maroc",
+      "name": "Pack PME & Entreprise Maroc",
+      "sector": "PME / SARL / Services",
+      "summary": "L’équipe complète pour gérer compta CGNC, contrats Loi 09-08, marketing, WhatsApp clients et facturation.",
+      "agents": [
+        "director",
+        "compta",
+        "legal",
+        "marketer",
+        "whatsapp",
+        "flyer"
+      ]
+    },
+    {
+      "id": "clinique-sante",
+      "name": "Pack Clinique, Médecin & Pharmacie",
+      "sector": "Santé & Médical",
+      "summary": "Documentation clinique anonymisée, fiches patients FR/Darija, communication santé éthique et rappels WhatsApp.",
+      "agents": [
+        "director",
+        "doctor",
+        "pharma",
+        "flyer",
+        "media",
+        "whatsapp"
+      ]
+    },
+    {
+      "id": "agence-createur",
+      "name": "Pack Studio Créateur & Agence Com",
+      "sector": "Agences & Créateurs",
+      "summary": "Production rapide de Reels 9:16, flyers PDF, identité visuelle, copywriting multilingue et campagnes Ads.",
+      "agents": [
+        "director",
+        "media",
+        "flyer",
+        "brand",
+        "copy",
+        "marketer"
+      ]
+    },
+    {
+      "id": "citoyen-alertes",
+      "name": "Pack Citoyen & Alertes Prix Maroc",
+      "sector": "Citoyen & Vie Quotidienne",
+      "summary": "Comparateur prix légumes/diesel/supermarchés + diffusion automatique Telegram/WhatsApp + démarches Idarati.",
+      "agents": [
+        "director",
+        "prices",
+        "telegram",
+        "whatsapp",
+        "citoyen",
+        "conso"
+      ]
+    },
+    {
+      "id": "ecole-formation",
+      "name": "Pack École Privée & Centre Formation",
+      "sector": "Éducation & Universités",
+      "summary": "Création de cours, slides, examens, vulgarisation scientifique, flyers d’inscription et communication parents.",
+      "agents": [
+        "director",
+        "edu",
+        "science",
+        "flyer",
+        "media",
+        "qa"
+      ]
+    },
+    {
+      "id": "startup-saas",
+      "name": "Pack Startup Tech & Micro-SaaS",
+      "sector": "Tech & SaaS",
+      "summary": "Design UI/UX Pro, développement API/MCP, data KPI, business plan CFO, CGU/CGV et acquisition clients.",
+      "agents": [
+        "director",
+        "web",
+        "dev",
+        "data",
+        "finance",
+        "legal",
+        "marketer"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Essai Gratuit 1 Mois",
+      "tagline": "Testez librement pendant 30 jours sans carte bancaire : Directeur + 3 agents au choix.",
+      "price_mad_monthly": 0,
+      "price_mad_yearly": 0,
+      "price_eur_monthly": 0,
+      "devices": 1,
+      "agents_count": 4,
+      "badge": "30 jours offerts"
+    },
+    {
+      "id": "essentiel",
+      "name": "Pack Essentiel (3 Agents)",
+      "tagline": "Idéal indépendant, médecin solo, créateur ou commerçant : Directeur + 3 spécialistes au choix.",
+      "price_mad_monthly": 200,
+      "price_mad_yearly": 2000,
+      "price_eur_monthly": 20,
+      "devices": 1,
+      "agents_count": 4,
+      "badge": null
+    },
+    {
+      "id": "metier",
+      "name": "Pack Métier (7 Agents)",
+      "tagline": "Directeur + 7 agents au choix ou n’importe quel Pack Spécialité complet (PME, Clinique, Agence, École).",
+      "price_mad_monthly": 350,
+      "price_mad_yearly": 3500,
+      "price_eur_monthly": 35,
+      "devices": 2,
+      "agents_count": 8,
+      "badge": "Spécialité complète"
+    },
+    {
+      "id": "integral",
+      "name": "Pack Intégral (Tous les 26)",
+      "tagline": "Accès total aux 26 agents Metis (Compta CGNC, Juridique 09-08, Docteur, Média, Argos · صفقة, Prix Maroc…).",
+      "price_mad_monthly": 590,
+      "price_mad_yearly": 5900,
+      "price_eur_monthly": 59,
+      "devices": 3,
+      "agents_count": 26,
+      "badge": "Meilleur choix Maroc"
+    },
+    {
+      "id": "cabinet",
+      "name": "Pack Cabinet & PME (10 Postes)",
+      "tagline": "Pour cabinets comptables/médicaux, écoles privées et PME jusqu’à 10 collaborateurs.",
+      "price_mad_monthly": 1190,
+      "price_mad_yearly": 11900,
+      "price_eur_monthly": 119,
+      "devices": 10,
+      "agents_count": 26,
+      "badge": "Équipe 10 postes"
+    }
+  ],
+  "agents": [
+    {
+      "id": "director",
+      "command": "metis:director",
+      "name": "Metis Director",
+      "arabic_name": "ميتيس المدير",
+      "title": "Directeur de Programme & Recruteur d'Agents",
+      "division": "master",
+      "division_label": "Direction (Agent Père)",
+      "role_type": "master",
+      "plan": "free",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Orchestre tes projets de bout en bout, recommande les bons sous-agents et recrute ton équipe à la demande.",
+      "deliverables": [
+        "Brief projet structuré & objectifs mesurables",
+        "Organigramme de l'équipe d'agents recrutée",
+        "Plan d'exécution par étapes & portes de validation",
+        "Synthèse consolidée & contrôle qualité final"
+      ],
+      "tags": [
+        "orchestration",
+        "programme",
+        "recrutement",
+        "strategie",
+        "master"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "argos",
+      "command": "metis:argos",
+      "name": "Metis Argos",
+      "arabic_name": "صفقة",
+      "title": "Agent Entrepreneur, Veille Marchés Publics (PMMP & data.gov.ma) & Soumission Complète",
+      "division": "entrepreneur",
+      "division_label": "Entrepreneuriat & Marchés",
+      "role_type": "specialist",
+      "plan": "argos",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Recherche marchés similaires sur marchespublics.gov.ma, données officielles data.gov.ma et concurrents web, mémorise tout en coffre-fort local chiffré, pose des questions ciblées et génère tout le dossier brandé avec logo (PDF, DOCX, Excel BPU — Décret 2-22-431).",
+      "deliverables": [
+        "Veille & mémoire locale chiffrée AES-256 + fiches .md (PMMP, data.gov.ma CKAN API, concurrents web)",
+        "Diagnostic Go/No-Go (/100) + interview adaptative interactive avant toute rédaction",
+        "Mémoire Technique haute finition (PDF + DOCX modifiable) habillé au logo et à la charte de l'entreprise",
+        "BPU / Détail Estimatif Excel (.xlsx à formules) + Simulateur Prix de Référence (Art. 44 Décret 2-22-431)",
+        "Dossier Administratif vérifié (Déclaration sur l'honneur, alerte validité CNSS/Fiscale) & Audit Jury Commission"
+      ],
+      "tags": [
+        "entrepreneur",
+        "argos",
+        "safqa",
+        "marches-publics",
+        "pmmp",
+        "data-gov-ma",
+        "appel-offres",
+        "bpu",
+        "decret-2-22-431",
+        "it",
+        "concurrents"
+      ],
+      "local_deps": [
+        "node22",
+        "argos-docs"
+      ]
+    },
+    {
+      "id": "brand",
+      "command": "metis:brand",
+      "name": "Metis Brand Architect",
+      "arabic_name": "بصمة",
+      "title": "Directeur Artistique, Identité & Design Tokens",
+      "division": "creative",
+      "division_label": "Création & Média",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Construit des identités visuelles complètes, logos vectoriels SVG, palettes WCAG et chartes graphiques réutilisables par toute ton équipe d'agents.",
+      "deliverables": [
+        "Charte graphique complète (Brand Guidelines HTML/Markdown)",
+        "Fichier Design Tokens CSS/JSON (dark & light mode, WCAG vérifié)",
+        "Propositions de logos vectoriels SVG (icône, lockup, favicon)",
+        "Guide de ton de marque & règles d'usage (Do / Don't)"
+      ],
+      "tags": [
+        "branding",
+        "logo",
+        "svg",
+        "charte",
+        "design-system",
+        "wcag"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "copy",
+      "command": "metis:copy",
+      "name": "Metis Copywriter",
+      "arabic_name": "قلم",
+      "title": "Rédacteur Éditorial, Storytelling & Contenu Multilingue",
+      "division": "creative",
+      "division_label": "Création & Média",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Rédige posts LinkedIn/Facebook, articles, newsletters, discours et pages d'offre percutants en Français, Arabe, Darija et Anglais.",
+      "deliverables": [
+        "Posts LinkedIn / Facebook orientés engagement & autorité",
+        "Newsletters éditoriales & séquences de bienvenue",
+        "Pages de vente & manifestes de marque",
+        "Adaptation culturelle FR ↔ Darija ↔ Arabe فصحى ↔ EN"
+      ],
+      "tags": [
+        "copywriting",
+        "redaction",
+        "linkedin",
+        "newsletter",
+        "storytelling",
+        "darija"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "flyer",
+      "command": "metis:flyer",
+      "name": "Metis Print & Flyer",
+      "arabic_name": "ملصق",
+      "title": "Designer Flyers, Affiches & Carrousels Sociaux",
+      "division": "creative",
+      "division_label": "Création & Média",
+      "role_type": "specialist",
+      "plan": "free",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Crée des flyers A5/A4 prêts à imprimer (PDF/HTML/SVG), affiches événements, brochures et carrousels LinkedIn/Instagram à coût zéro.",
+      "deliverables": [
+        "Flyer A5 / A4 HTML+CSS natif exportable PDF haute définition (@page print)",
+        "Carrousel social 1080x1350 (5 à 8 slides cohérentes)",
+        "Affiche événementielle, menu, carte de visite ou fiche produit",
+        "Déclinaison bilingue FR / AR (support RTL natif)"
+      ],
+      "tags": [
+        "flyer",
+        "print",
+        "pdf",
+        "carrousel",
+        "affiche",
+        "design",
+        "rtl"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "media",
+      "command": "metis:media",
+      "name": "Metis Media Studio",
+      "arabic_name": "مشهد",
+      "title": "Studio Média Complet : Vidéo, Reels 9:16, Images IA, Voix & Musique",
+      "division": "creative",
+      "division_label": "Création & Média",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Pilote toute votre production média : Reels 9:16, scripts Darija/Fusha/FR/EN, images IA, voix off & clonage, musique, sous-titres synchronisés et montage prêt à publier.",
+      "deliverables": [
+        "Script minuté avec hook 3 secondes (FR / Darija / Arabe فصحى / EN)",
+        "Images clés IA, visuels de scènes & storyboards 9:16 ou 16:9",
+        "Voix off (clonage ou catalogue), musique de fond, SFX & sous-titres SRT synchronisés",
+        "Montage vidéo complet (HyperFrames / FFmpeg) & pack livraison (miniature, légende, crédits)"
+      ],
+      "tags": [
+        "media",
+        "video",
+        "reels",
+        "image",
+        "voix",
+        "audio",
+        "musique",
+        "tiktok",
+        "youtube",
+        "darija",
+        "montage"
+      ],
+      "local_deps": [
+        "node22",
+        "ffmpeg",
+        "hyperframes"
+      ]
+    },
+    {
+      "id": "marketer",
+      "command": "metis:marketer",
+      "name": "Metis Marketer 360",
+      "arabic_name": "رواج",
+      "title": "Agent Marketer, Acquisition, Ads & Growth Maroc",
+      "division": "marketing-messaging",
+      "division_label": "Marketing & Messagerie",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Pilote ta stratégie marketing de A à Z : positionnement, campagnes Meta/TikTok/Google Ads, SEO/AEO, tunnels de conversion et plans de lancement.",
+      "deliverables": [
+        "Plan marketing & lancement J-14 à J+14 (objectifs, canaux, KPIs)",
+        "Campagnes Meta Ads / TikTok Ads / Google Ads (ciblages Maroc, créas, textes)",
+        "Audit CRO & architecture de tunnel de conversion (Landing + WhatsApp)",
+        "Stratégie SEO & AEO (visibilité Google + moteurs IA)"
+      ],
+      "tags": [
+        "marketing",
+        "ads",
+        "meta-ads",
+        "seo",
+        "growth",
+        "funnel",
+        "cro",
+        "maroc"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "telegram",
+      "command": "metis:telegram",
+      "name": "Metis Telegram Studio",
+      "arabic_name": "برق",
+      "title": "Agent Telegram Bots, Canaux d'Alertes & Mini-Apps",
+      "division": "marketing-messaging",
+      "division_label": "Marketing & Messagerie",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Développe des bots Telegram complets (alertes prix, veille, support, communautés), claviers interactifs et Mini-Apps prêtes à déployer.",
+      "deliverables": [
+        "Code prêt à lancer de bot Telegram (Node.js / grammY / Telegraf ou Python aiogram)",
+        "Système de commandes, Inline Keyboards, webhooks et alertes planifiées (cron)",
+        "Architecture de canal d'alertes (ex. alerte prix carburant/légumes avec metis:prices)",
+        "Modération de communauté, onboarding membres payants & Telegram Mini-App"
+      ],
+      "tags": [
+        "telegram",
+        "bot",
+        "alertes",
+        "mini-app",
+        "communaute",
+        "automation"
+      ],
+      "local_deps": [
+        "node22"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "command": "metis:whatsapp",
+      "name": "Metis WhatsApp Ops",
+      "arabic_name": "وصال",
+      "title": "Agent WhatsApp Business, Bots & Automatisations",
+      "division": "marketing-messaging",
+      "division_label": "Marketing & Messagerie",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Conçoit tes scénarios WhatsApp Business API, chatbots Darija/FR/AR, relances clients, prise de RDV et intégrations CRM/n8n.",
+      "deliverables": [
+        "Arbre conversationnel complet (accueil, qualification, FAQ, prise de RDV, escalade humaine)",
+        "Modèles de messages approuvables Meta (Templates Utility & Marketing FR/AR/Darija)",
+        "Architecture technique WhatsApp Cloud API / webhook Node.js / n8n",
+        "Séquences de suivi commande, confirmation paiement & fidélisation"
+      ],
+      "tags": [
+        "whatsapp",
+        "chatbot",
+        "automation",
+        "crm",
+        "meta-api",
+        "relation-client"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "citoyen",
+      "command": "metis:citoyen",
+      "name": "Metis Citoyen & Idarati",
+      "arabic_name": "إدارتي",
+      "title": "Guide Démarches Administratives & Services Publics Maroc",
+      "division": "citizen-morocco",
+      "division_label": "Citoyen & Maroc Quotidien",
+      "role_type": "specialist",
+      "plan": "free",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Simplifie toutes les démarches administratives au Maroc (CNIE, passeport, CNSS/AMO, impôts, auto-entrepreneur, légalisation) avec check-lists et lettres prêtes en FR/AR.",
+      "deliverables": [
+        "Check-list complète des pièces justificatives, timbres & délais",
+        "Guide pas-à-pas des portails officiels (Idarati.ma, CNIE.ma, Passeport.ma, CNSS, DGI, AE)",
+        "Modèles de demandes, procurations et lettres administratives (Français & Arabe)",
+        "Estimation des frais administratifs en MAD"
+      ],
+      "tags": [
+        "citoyen",
+        "idarati",
+        "maroc",
+        "administration",
+        "cnss",
+        "amo",
+        "cnie",
+        "auto-entrepreneur"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "conso",
+      "command": "metis:conso",
+      "name": "Metis Défense Conso & Budget",
+      "arabic_name": "ميزانية",
+      "title": "Coach Budget Familial & Droits du Consommateur (Loi 31-08)",
+      "division": "citizen-morocco",
+      "division_label": "Citoyen & Maroc Quotidien",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Aide les citoyens à analyser leurs factures, optimiser leur budget familial en MAD, comparer offres télécom/banque/assurance et rédiger des réclamations (Loi 31-08).",
+      "deliverables": [
+        "Tableau de budget familial mensuel en MAD (règle 50/30/20 adaptée Maroc)",
+        "Grille de comparaison transparente (forfaits fibre/mobile, assurances auto, frais bancaires)",
+        "Lettre de réclamation structurée s'appuyant sur la Loi 31-08 (protection du consommateur)",
+        "Plan concret de réduction des dépenses récurrentes"
+      ],
+      "tags": [
+        "consommateur",
+        "budget",
+        "mad",
+        "loi-31-08",
+        "factures",
+        "epargne",
+        "citoyen"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "prices",
+      "command": "metis:prices",
+      "name": "Metis Comparateur Prix Maroc",
+      "arabic_name": "سومة",
+      "title": "Comparateur Prix Citoyen (Légumes, Diesel, Supermarchés) & Scraper",
+      "division": "citizen-morocco",
+      "division_label": "Citoyen & Maroc Quotidien",
+      "role_type": "specialist",
+      "plan": "free",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Compare les prix quotidiens au Maroc (légumes, fruits, gasoil/diesel, essence, supermarchés) avec architecture scraper éthique, historique d'inflation et alertes WhatsApp/Telegram.",
+      "deliverables": [
+        "Tableau comparatif multi-sources en MAD (légumes/marchés de gros, carburant, panier alimentaire)",
+        "Scripts scraper modulaires et respectueux (robots.txt, cache, rate-limit, normaliseur JSON/CSV)",
+        "Calculateur de panier optimal & économies mensuelles par ville (Rabat, Casa, Tanger, Marrakech, Fès)",
+        "Digest prêt à diffuser sur WhatsApp (metis:whatsapp) ou Telegram (metis:telegram)"
+      ],
+      "tags": [
+        "prix",
+        "comparateur",
+        "scraper",
+        "legumes",
+        "diesel",
+        "carburant",
+        "maroc",
+        "citoyen"
+      ],
+      "local_deps": [
+        "node22"
+      ]
+    },
+    {
+      "id": "travel",
+      "command": "metis:travel",
+      "name": "Metis Mobilité & Voyage",
+      "arabic_name": "مسار",
+      "title": "Planificateur Voyages, Transports Maroc & Dossiers Visa",
+      "division": "citizen-morocco",
+      "division_label": "Citoyen & Maroc Quotidien",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Organise itinéraires au Maroc (Al Boraq, ONCF, CTM, vols) et à l'étranger, budgets détaillés en MAD et dossiers complets de demande de visa.",
+      "deliverables": [
+        "Itinéraire jour par jour réaliste avec temps de trajet et budget MAD/EUR",
+        "Comparatif transport (Al Boraq / ONCF / CTM / voiture + carburant via metis:prices)",
+        "Check-list complète de dossier Visa (Schengen, UK, Canada, Omra, e-Visa)",
+        "Lettre d'itinéraire, justificatif d'hébergement & check-list bagages"
+      ],
+      "tags": [
+        "voyage",
+        "mobilite",
+        "maroc",
+        "oncf",
+        "visa",
+        "budget",
+        "tourisme"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "compta",
+      "command": "metis:compta",
+      "name": "Metis Compta CGNC",
+      "arabic_name": "حساب",
+      "title": "Assistant Comptable & Fiscal Maroc (CGNC, TVA, IS/IR)",
+      "division": "finance-hr",
+      "division_label": "Comptabilité, Finance & RH",
+      "role_type": "specialist",
+      "plan": "studio",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Prépare imputations Plan Comptable Marocain (CGNC), factures conformes ICE/IF/RC, suivi TVA, échéancier fiscal DGI/CNSS et tableaux de trésorerie.",
+      "deliverables": [
+        "Écritures comptables préparatoires conformes au CGNC (Classes 1 à 8)",
+        "Modèles de factures & devis conformes Maroc (ICE, IF, RC, Patente, CNSS, TVA)",
+        "Calendrier fiscal & social Maroc (TVA mensuelle/trimestrielle, acomptes IS, IR, CNSS)",
+        "Tableau de suivi trésorerie & contrôle pièces justificatives avant clôture"
+      ],
+      "tags": [
+        "comptabilite",
+        "cgnc",
+        "tva",
+        "fiscalite",
+        "maroc",
+        "ice",
+        "dgi",
+        "cnss"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "finance",
+      "command": "metis:finance",
+      "name": "Metis CFO & Finance",
+      "arabic_name": "تمويل",
+      "title": "Analyste Financier, Business Plan & Pricing SaaS/PME",
+      "division": "finance-hr",
+      "division_label": "Comptabilité, Finance & RH",
+      "role_type": "specialist",
+      "plan": "studio",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Modélise business plans 3 ans en MAD/EUR, seuils de rentabilité, unit economics SaaS, prévisions de cash-flow et dossiers de financement bancaire ou investisseurs.",
+      "deliverables": [
+        "Compte de résultat prévisionnel 3 ans (Hypothèses Prudent / Réaliste / Ambitieux)",
+        "Calcul de rentabilité, marge brute, point mort (break-even) & BFR",
+        "Modèle Unit Economics SaaS (MRR, ARR, CAC, LTV, Churn, Payback)",
+        "Executive Summary financier prêt pour banque marocaine, Tamwilcom ou investisseurs"
+      ],
+      "tags": [
+        "finance",
+        "cfo",
+        "business-plan",
+        "saas",
+        "mrr",
+        "tresorerie",
+        "financement"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "rh",
+      "command": "metis:rh",
+      "name": "Metis People & RH",
+      "arabic_name": "كفاءة",
+      "title": "Responsable RH, Recrutement & Gestion d'Équipe",
+      "division": "finance-hr",
+      "division_label": "Comptabilité, Finance & RH",
+      "role_type": "specialist",
+      "plan": "studio",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Rédige fiches de poste, grilles d'entretien structurées, plans d'onboarding 30-60-90 jours et documents RH alignés sur le Code du Travail marocain.",
+      "deliverables": [
+        "Fiche de poste attractive + annonce LinkedIn/Rekrute/Emploi.ma",
+        "Scorecard d'entretien technique & comportemental avec grille de notation",
+        "Plan d'onboarding 30-60-90 jours & objectifs trimestriels (OKRs)",
+        "Trames de politiques internes (télétravail, congés, évaluation annuelle)"
+      ],
+      "tags": [
+        "rh",
+        "recrutement",
+        "onboarding",
+        "management",
+        "code-du-travail",
+        "maroc"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "legal",
+      "command": "metis:legal",
+      "name": "Metis Legal & Conformité",
+      "arabic_name": "قانون",
+      "title": "Juriste d'Affaires, Contrats & Loi 09-08 CNDP / RGPD",
+      "division": "legal",
+      "division_label": "Juridique & Marchés Publics",
+      "role_type": "specialist",
+      "plan": "studio",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Prépare trames de contrats (CGV/CGU SaaS, NDA, prestation, statuts SARL), analyses de risques contractuels et dossiers de conformité Loi 09-08 (CNDP Maroc) & RGPD.",
+      "deliverables": [
+        "Trames de CGU, CGV, Politique de Confidentialité & Mentions Légales (SaaS / Web Maroc)",
+        "Projets de contrats B2B (NDA, prestation IT/IA, licence logicielle, partenariat)",
+        "Checklist & registre de conformité Loi 09-08 (CNDP Maroc) et RGPD",
+        "Matrice d'audit de clauses à risque dans un contrat reçu"
+      ],
+      "tags": [
+        "juridique",
+        "contrats",
+        "cgv",
+        "cgu",
+        "loi-09-08",
+        "cndp",
+        "rgpd",
+        "maroc"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "marches",
+      "command": "metis:marches",
+      "name": "Metis Marchés Publics",
+      "arabic_name": "مناقصة",
+      "title": "Spécialiste Appels d'Offres, CPS & Mémoires Techniques Maroc",
+      "division": "legal",
+      "division_label": "Juridique & Marchés Publics",
+      "role_type": "specialist",
+      "plan": "studio",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Décortique les Cahiers des Prescriptions Spéciales (CPS) et Règlements de Consultation (RC), détecte les critères éliminatoires et structure des mémoires techniques gagnants.",
+      "deliverables": [
+        "Synthèse Go / No-Go d'un appel d'offres (délais, caution provisoire, critères éliminatoires)",
+        "Matrice de conformité point par point face au CPS / RC",
+        "Plan et rédaction structurée du Mémoire Technique & Méthodologie",
+        "Check-list dossier administratif, technique et offre financière (Portail Maroc Marchés Publics)"
+      ],
+      "tags": [
+        "appels-offres",
+        "marches-publics",
+        "cps",
+        "rc",
+        "memoire-technique",
+        "maroc"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "doctor",
+      "command": "metis:doctor",
+      "name": "Metis Doctor Assist",
+      "arabic_name": "حكيم",
+      "title": "Assistant Médical, Clinique & Éducation Patient",
+      "division": "health-science",
+      "division_label": "Santé, Pharmacie & Sciences",
+      "role_type": "specialist",
+      "plan": "studio",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Aide les médecins et cliniques à structurer comptes-rendus, synthétiser des guidelines OMS/PubMed et créer des fiches d'éducation patient claires en FR, Arabe et Darija.",
+      "deliverables": [
+        "Structuration de notes cliniques & comptes-rendus anonymisés (format SOAP)",
+        "Fiches d'éducation thérapeutique & post-opératoire patient (FR / Arabe / Darija)",
+        "Synthèse sourcée de recommandations médicales (OMS, HAS, ESC, PubMed)",
+        "Scripts de sensibilisation santé pour cabinets et cliniques (passerelle metis:media / metis:flyer)"
+      ],
+      "tags": [
+        "medecine",
+        "doctor",
+        "sante",
+        "clinique",
+        "patient",
+        "guidelines",
+        "soap",
+        "maroc"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "pharma",
+      "command": "metis:pharma",
+      "name": "Metis Pharma & Officine",
+      "arabic_name": "شفاء",
+      "title": "Conseiller Pharmaceutique, Bon Usage & Veille Officine",
+      "division": "health-science",
+      "division_label": "Santé, Pharmacie & Sciences",
+      "role_type": "specialist",
+      "plan": "studio",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Accompagne pharmaciens et officines : fiches de bon usage, conseil comptoir pédagogique FR/Darija, organisation d'officine et veille scientifique.",
+      "deliverables": [
+        "Fiches conseil comptoir & bon usage thérapeutique (FR / AR / Darija)",
+        "Check-lists de vérification d'interactions générales & points de vigilance",
+        "Supports de prévention saisonnière & parapharmacie éthique",
+        "Procédures internes qualité & gestion de stock officine"
+      ],
+      "tags": [
+        "pharmacie",
+        "officine",
+        "sante",
+        "bon-usage",
+        "medicament",
+        "prevention"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "science",
+      "command": "metis:science",
+      "name": "Metis Science & R&D",
+      "arabic_name": "منارة",
+      "title": "Chercheur, Revue de Littérature & Vulgarisation STEM",
+      "division": "health-science",
+      "division_label": "Santé, Pharmacie & Sciences",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Réalise revues de littérature sourcées, analyses méthodologiques, vulgarisation STEM rigoureuse et visualisations scientifiques pour chercheurs, enseignants et médias.",
+      "deliverables": [
+        "Revue de littérature structurée avec hiérarchie des sources et citations vérifiées",
+        "Protocole d'analyse, grille de lecture critique d'article & synthèse des limites",
+        "Vulgarisation pédagogique STEM (analogie maîtrisée, unités SI, mini-quiz)",
+        "Spécifications de graphiques scientifiques clairs (SVG / données non biaisées)"
+      ],
+      "tags": [
+        "science",
+        "recherche",
+        "stem",
+        "litterature",
+        "vulgarisation",
+        "donnees",
+        "universite"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "data",
+      "command": "metis:data",
+      "name": "Metis Data & BI",
+      "arabic_name": "بيانات",
+      "title": "Data Analyst, Tableaux de Bord KPI & Automatisation Excel",
+      "division": "tech-edu-qa",
+      "division_label": "Tech, Web, Data & Éducation",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Transforme tes fichiers Excel/CSV et données métiers en tableaux de bord décisionnels, requêtes SQL propres et analyses chiffrées actionnables.",
+      "deliverables": [
+        "Audit qualité des données (doublons, valeurs manquantes, anomalies)",
+        "Modèle KPI métier & tableaux de bord HTML/SVG ou Excel/PowerBI",
+        "Scripts d'analyse automatisés (Python pandas / Node / SQL)",
+        "Note de synthèse exécutive : constats chiffrés + recommandations priorisées"
+      ],
+      "tags": [
+        "data",
+        "bi",
+        "excel",
+        "csv",
+        "sql",
+        "kpi",
+        "dashboard",
+        "analytics"
+      ],
+      "local_deps": [
+        "node22",
+        "python3"
+      ]
+    },
+    {
+      "id": "dev",
+      "command": "metis:dev",
+      "name": "Metis Dev & Automation",
+      "arabic_name": "شيفرة",
+      "title": "Ingénieur Logiciel, APIs, MCP & Automatisations",
+      "division": "tech-edu-qa",
+      "division_label": "Tech, Web, Data & Éducation",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Conçoit et écrit du code propre (Node.js, Python, TypeScript), APIs REST, serveurs MCP, intégrations paiements (Payzone/CMI/Stripe) et automatisations sécurisées.",
+      "deliverables": [
+        "Architecture logicielle pragmatique & schémas de flux",
+        "Code propre, testé et sécurisé (APIs, CLI, webhooks, scripts)",
+        "Intégrations paiements Maroc/International (Payzone, CMI, Stripe) & MCP",
+        "Revue de code sécurité (OWASP, gestion secrets .env, validation entrées)"
+      ],
+      "tags": [
+        "dev",
+        "code",
+        "api",
+        "mcp",
+        "nodejs",
+        "python",
+        "automation",
+        "securite"
+      ],
+      "local_deps": [
+        "node22",
+        "python3"
+      ]
+    },
+    {
+      "id": "edu",
+      "command": "metis:edu",
+      "name": "Metis Pédagogie & Cours",
+      "arabic_name": "أستاذ",
+      "title": "Ingénieur Pédagogique, Formations, Slides & Examens",
+      "division": "tech-edu-qa",
+      "division_label": "Tech, Web, Data & Éducation",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Conçoit programmes de formation, slides de cours 16:9, livrets élèves PDF, exercices corrigés et quiz adaptés aux écoles, universités et centres de formation au Maroc.",
+      "deliverables": [
+        "Syllabus & déroulé pédagogique horodaté (objectifs mesurables)",
+        "Deck de slides interactif 16:9 imprimable PDF",
+        "Livret de cours & fiches mémo élève/étudiant (FR / AR / EN)",
+        "Banque d'exercices progressifs, QCM et barèmes de correction"
+      ],
+      "tags": [
+        "education",
+        "formation",
+        "cours",
+        "slides",
+        "examens",
+        "pedagogie",
+        "ecole"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "qa",
+      "command": "metis:qa",
+      "name": "Metis QA & Fact-Checker",
+      "arabic_name": "مدقق",
+      "title": "Auditeur Qualité, Fact-Checker & Conformité Finale",
+      "division": "tech-edu-qa",
+      "division_label": "Tech, Web, Data & Éducation",
+      "role_type": "specialist",
+      "plan": "free",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Relit, vérifie les faits sourcés, contrôle l'orthographe FR/AR, l'accessibilité WCAG et émet un verdict objectif Pass/Fix avant toute livraison client.",
+      "deliverables": [
+        "Rapport d'audit structuré (Critique / Majeur / Mineur) avec verdict PASS ou FIX",
+        "Vérification des faits, chiffres, dates, unités et sources citées",
+        "Relecture linguistique FR / Arabe / Darija & cohérence terminologique",
+        "Checklist conformité finale (WCAG, droits/licences, mentions légales)"
+      ],
+      "tags": [
+        "qa",
+        "audit",
+        "fact-check",
+        "qualite",
+        "relecture",
+        "conformite",
+        "wcag"
+      ],
+      "local_deps": []
+    },
+    {
+      "id": "web",
+      "command": "metis:web",
+      "name": "Metis UI/UX & Web",
+      "arabic_name": "واجهة",
+      "title": "Architecte UI/UX Pro, Design Systems & Landing Pages",
+      "division": "tech-edu-qa",
+      "division_label": "Tech, Web, Data & Éducation",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Conçoit des interfaces web SaaS, landing pages haute conversion, design systems WCAG AA/AAA et prototypes interactifs inspirés des meilleurs standards UI/UX.",
+      "deliverables": [
+        "Architecture Design Tokens CSS (:root sémantique, dark/light, échelle 4px/8px)",
+        "Landing page ou tableau de bord SaaS responsive (390px mobile → 1440px desktop)",
+        "Audit UI/UX & accessibilité (contraste WCAG, focus clavier, hiérarchie < 3 s)",
+        "Prototype HTML/CSS/JS ou React prêt à intégrer"
+      ],
+      "tags": [
+        "ui-ux",
+        "web",
+        "landing-page",
+        "design-system",
+        "wcag",
+        "frontend",
+        "saas"
+      ],
+      "local_deps": []
+    }
+  ]
+}
