@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: Connect ChatGPT Custom GPTs to Metis Brain (Axilog Rabat, Est. 2018) to browse subagents, inspect profiles, recruit squads, and load specialist instructions with your API key.
 servers:
-  - url: https://metis.axilog.ai
+  - url: https://urmetis.com
 components:
   securitySchemes:
     bearerAuth:

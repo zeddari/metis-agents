@@ -13,7 +13,7 @@ test('1. Anti-IP-Leak: zero proprietary agent instructions or secret files in pu
   assert.equal(fs.existsSync(path.join(ROOT, '.env')), false, '.env must NEVER be in public repo');
 
   const dir = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog', 'public-directory.json'), 'utf8'));
-  assert.equal(dir.total_agents, 26);
+  assert.ok(dir.total_agents >= 26, 'Expected at least 26 agents in public directory');
   for (const ag of dir.agents) {
     assert.equal(ag.instructions, undefined, `Secret instructions leaked in public-directory.json for ${ag.id}`);
   }

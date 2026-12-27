@@ -13,10 +13,13 @@ Dans ce mode, **aucun document confidentiel (facture, ordonnance, contrat, CPS)*
 export METIS_API_KEY="mt_cab_VOTRE_CLE"
 docker compose -f sovereign/docker-compose.sovereign.yml up -d
 
-# 2. Téléchargez un modèle local performant en Français & Arabe
+# 2. Téléchargez un modèle local performant en Français & Arabe + l'embedder multilingue Hybrid RAG (bge-m3)
 docker exec -it metis-ollama ollama pull qwen2.5:7b
+docker exec -it metis-ollama ollama pull bge-m3
 # (Sur serveur GPU 16+ Go VRAM ou Mac 32+ Go RAM : ollama pull qwen2.5:14b)
 ```
+
+> **Recherche Documentaire Hybride FR/AR (`bge-m3` + BM25)** : Open WebUI est pré-configuré avec `ENABLE_RAG_HYBRID_SEARCH=true` et `bge-m3` pour croiser recherche lexicale exacte (numéros de contrats, ICE, articles de loi) et recherche vectorielle bilingue Français/Arabe. Vous pouvez également lancer le microservice local autonome `node sovereign/hybrid-rag.mjs` (port `4198`, avec porte de refus anti-hallucination).
 
 Ouvrez ensuite **`http://localhost:3000`**, puis dans **Paramètres → Outils externes / MCP** ajoutez :
 - **Type** : `MCP (Streamable HTTP)`

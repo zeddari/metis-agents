@@ -5,12 +5,12 @@
     "founded": 2018,
     "city": "Rabat, Maroc",
     "website": "https://axilog.ai",
-    "platform_url": "https://metis.axilog.ai",
+    "platform_url": "https://urmetis.com",
     "email": "contact@axilog.ai"
   },
   "version": "1.0.0",
   "security_model": "thin-client-remote-mcp",
-  "total_agents": 26,
+  "total_agents": 27,
   "divisions": [
     {
       "id": "master",
@@ -19,8 +19,8 @@
     },
     {
       "id": "entrepreneur",
-      "label": "Entrepreneuriat & Marchés",
-      "count": 1
+      "label": "Entrepreneurs & Marchés Publics",
+      "count": 2
     },
     {
       "id": "creative",
@@ -253,6 +253,48 @@
       "local_deps": []
     },
     {
+      "id": "7rayfi",
+      "command": "metis:7rayfi",
+      "name": "Metis 7rayfi",
+      "arabic_name": "حرايفي",
+      "title": "Assistant IA Multi-Métiers des Artisans Maroc (Devis, Métrés, 3D & Visuels)",
+      "division": "entrepreneur",
+      "division_label": "Entrepreneurs & Marchés Publics",
+      "role_type": "specialist",
+      "plan": "solo",
+      "morocco_ready": true,
+      "platforms": [
+        "claude-code",
+        "claude-desktop",
+        "antigravity",
+        "chatgpt",
+        "cursor"
+      ],
+      "tagline": "Aide tout artisan marocain (14 métiers + dynamique) à calculer ses métrés, chutes et marges en darija/FR, générer des aperçus 3D et images réalistes, puis envoyer des devis PDF/WhatsApp suivis dans Metis CRM.",
+      "deliverables": [
+        "Devis professionnel FR/AR avec détail matériaux, chutes, main d’œuvre, marge et échéancier (40/40/20%)",
+        "Fiche de débit / découpe atelier (nombre de panneaux, ML, m², quincaillerie, consommables)",
+        "Modèle 3D paramétrique interactif (Studio 3D Three.js + export OBJ + capture PNG intégrée au devis)",
+        "Prompt photo photoréaliste & message WhatsApp prêt à envoyer + suivi chantier dans Metis CRM"
+      ],
+      "tags": [
+        "artisan",
+        "7rayfi",
+        "devis",
+        "3d",
+        "menuiserie",
+        "aluminium",
+        "ferronnerie",
+        "zellige",
+        "plomberie",
+        "electricite",
+        "solaire",
+        "maroc",
+        "darija"
+      ],
+      "local_deps": []
+    },
+    {
       "id": "argos",
       "command": "metis:argos",
       "name": "Metis Argos",
@@ -407,7 +449,7 @@
       "command": "metis:media",
       "name": "Metis Media Studio",
       "arabic_name": "مشهد",
-      "title": "Studio Média Complet : Vidéo, Reels 9:16, Images IA, Voix & Musique",
+      "title": "Studio Média Complet : Vidéo, Reels 9:16, Animation 2D/3D, Images IA, Voix & Musique",
       "division": "creative",
       "division_label": "Création & Média",
       "role_type": "specialist",
@@ -420,17 +462,21 @@
         "chatgpt",
         "cursor"
       ],
-      "tagline": "Pilote toute votre production média : Reels 9:16, scripts Darija/Fusha/FR/EN, images IA, voix off & clonage, musique, sous-titres synchronisés et montage prêt à publier.",
+      "tagline": "Pilote toute votre production média avec son moteur local complet (17 workflows, 100 styles visuels, HyperFrames, rig 2D, 3D Three.js/Blender, voix Darija/Fusha/FR/EN, musique, sous-titres et QA).",
       "deliverables": [
-        "Script minuté avec hook 3 secondes (FR / Darija / Arabe فصحى / EN)",
-        "Images clés IA, visuels de scènes & storyboards 9:16 ou 16:9",
-        "Voix off (clonage ou catalogue), musique de fond, SFX & sous-titres SRT synchronisés",
-        "Montage vidéo complet (HyperFrames / FFmpeg) & pack livraison (miniature, légende, crédits)"
+        "Script minuté avec hook 3 secondes (Darija / Arabe فصحى vocalisé / FR / EN) & portes de validation",
+        "Visuels IA cohérents, rigs personnages 2D articulés (17 pièces + lip-sync arabe), scènes 3D Three.js/Blender & Chalkboard",
+        "Voix off (bibliothèque Gemini, catalogue ou clonage vocal), musique orchestrale/procédurale, SFX sourcés & sous-titres SRT/ASS/karaoké",
+        "Montage & rendu complet (HyperFrames / FFmpeg -15 LUFS), audit vélocité vision QA et pack livraison (MP4, aperçu 720p, miniature, SRT, crédits)"
       ],
       "tags": [
         "media",
         "video",
         "reels",
+        "animation",
+        "pixar",
+        "motion-design",
+        "hyperframes",
         "image",
         "voix",
         "audio",
@@ -442,6 +488,7 @@
       ],
       "local_deps": [
         "node22",
+        "python3",
         "ffmpeg",
         "hyperframes"
       ]
@@ -708,7 +755,7 @@
       "command": "metis:compta",
       "name": "Metis Compta CGNC",
       "arabic_name": "حساب",
-      "title": "Assistant Comptable & Fiscal Maroc (CGNC, TVA, IS/IR)",
+      "title": "Assistant Comptable & Fiscal Maroc (CGNC, CGI 2026, EDI SIMPL & Web Local)",
       "division": "finance-hr",
       "division_label": "Comptabilité, Finance & RH",
       "role_type": "specialist",
@@ -721,17 +768,21 @@
         "chatgpt",
         "cursor"
       ],
-      "tagline": "Prépare imputations Plan Comptable Marocain (CGNC), factures conformes ICE/IF/RC, suivi TVA, échéancier fiscal DGI/CNSS et tableaux de trésorerie.",
+      "tagline": "Maîtrise le Plan Comptable Marocain (CGNC Classes 1-8), la fiscalité CGI 2026 (IS 20%, TVA 20%/10%, IR 2026, AE/CPU), la paie CNSS/AMO, les exports XML EDI SIMPL et pilote le système web local Metis Compta Studio.",
       "deliverables": [
-        "Écritures comptables préparatoires conformes au CGNC (Classes 1 à 8)",
-        "Modèles de factures & devis conformes Maroc (ICE, IF, RC, Patente, CNSS, TVA)",
-        "Calendrier fiscal & social Maroc (TVA mensuelle/trimestrielle, acomptes IS, IR, CNSS)",
-        "Tableau de suivi trésorerie & contrôle pièces justificatives avant clôture"
+        "Écritures comptables équilibrées conformes au CGNC (Classes 1 à 8) et journaux VTE/ACH/BNQ/CAI/OD",
+        "Factures, devis & avoirs conformes Maroc (ICE 15 chiffres, IF, RC, Patente, CNSS, TVA 20%/10%)",
+        "Déclaration TVA + Export XML EDI SIMPL-TVA et simulateur IS 2026 + Export XML EDI SIMPL-IS",
+        "Bulletins de paie Maroc 2026 (IR 2026, CNSS, AMO, frais pro 25%/35%) & États de synthèse (Bilan, CPC, Balance)"
       ],
       "tags": [
         "comptabilite",
         "cgnc",
         "tva",
+        "is",
+        "ir",
+        "paie",
+        "simpl",
         "fiscalite",
         "maroc",
         "ice",
@@ -745,7 +796,7 @@
       "command": "metis:finance",
       "name": "Metis CFO & Finance",
       "arabic_name": "تمويل",
-      "title": "Analyste Financier, Business Plan & Pricing SaaS/PME",
+      "title": "CFO Adjoint, Trésorerie, Pré-Comptabilité & Business Plan Maroc (MAD/EUR)",
       "division": "finance-hr",
       "division_label": "Comptabilité, Finance & RH",
       "role_type": "specialist",
@@ -758,21 +809,24 @@
         "chatgpt",
         "cursor"
       ],
-      "tagline": "Modélise business plans 3 ans en MAD/EUR, seuils de rentabilité, unit economics SaaS, prévisions de cash-flow et dossiers de financement bancaire ou investisseurs.",
+      "tagline": "Pilote la trésorerie réelle, le BFR, le rapprochement bancaire (pré-comptabilité), les cours Bank Al-Maghrib, les business plans 3 ans MAD/EUR et les dossiers bancaires/Tamwilcom connectés au système web local.",
       "deliverables": [
-        "Compte de résultat prévisionnel 3 ans (Hypothèses Prudent / Réaliste / Ambitieux)",
-        "Calcul de rentabilité, marge brute, point mort (break-even) & BFR",
-        "Modèle Unit Economics SaaS (MRR, ARR, CAC, LTV, Churn, Payback)",
-        "Executive Summary financier prêt pour banque marocaine, Tamwilcom ou investisseurs"
+        "Diagnostic trésorerie, BFR, DSO/DPO & rapprochement bancaire connecté à Metis Compta Studio",
+        "Compte de résultat (CPC) & plan de trésorerie prévisionnel 3 ans (Prudent / Réaliste / Ambitieux)",
+        "Modèle Unit Economics SaaS/PME (MRR, ARR, CAC, LTV, Churn, Point Mort, Runway)",
+        "Executive Summary & dossier financement banque marocaine / Tamwilcom / investisseurs"
       ],
       "tags": [
         "finance",
         "cfo",
+        "tresorerie",
+        "bfr",
         "business-plan",
         "saas",
         "mrr",
-        "tresorerie",
-        "financement"
+        "precomptabilite",
+        "tamwilcom",
+        "maroc"
       ],
       "local_deps": []
     },
@@ -1076,7 +1130,7 @@
       "command": "metis:edu",
       "name": "Metis Pédagogie & Cours",
       "arabic_name": "أستاذ",
-      "title": "Ingénieur Pédagogique, Formations, Slides & Examens",
+      "title": "Ingénieur Pédagogique, Slides 16:9 & Supports HTML / DOCX / PDF",
       "division": "tech-edu-qa",
       "division_label": "Tech, Web, Data & Éducation",
       "role_type": "specialist",
@@ -1089,19 +1143,24 @@
         "chatgpt",
         "cursor"
       ],
-      "tagline": "Conçoit programmes de formation, slides de cours 16:9, livrets élèves PDF, exercices corrigés et quiz adaptés aux écoles, universités et centres de formation au Maroc.",
+      "tagline": "Conçoit programmes de formation, slides interactifs 16:9, livrets et examens livrés en HTML + Word DOCX + PDF haute finition, avec en-tête éducative, logo de l'institution (chemin local ou URL) et 5 Style Skills.",
       "deliverables": [
-        "Syllabus & déroulé pédagogique horodaté (objectifs mesurables)",
-        "Deck de slides interactif 16:9 imprimable PDF",
-        "Livret de cours & fiches mémo élève/étudiant (FR / AR / EN)",
-        "Banque d'exercices progressifs, QCM et barèmes de correction"
+        "Support pédagogique synchronisé en 3 formats : HTML autonome + Word modifiable (.docx) + PDF A4 haute finition (.pdf)",
+        "En-tête éducative officielle avec logo de l'institution (chemin local .png/.jpg/.svg/.webp, URL ou blason académique)",
+        "Deck de slides interactif 16:9 (`slides-16x9.html`) avec notes orateur et 5 Style Skills (`styles/edu/`) ou style personnalisé",
+        "Syllabus horodaté, exercices progressifs, QCM et corrigés (FR / Arabe RTL / EN)"
       ],
       "tags": [
         "education",
         "formation",
         "cours",
         "slides",
-        "examens",
+        "docx",
+        "pdf",
+        "html",
+        "logo",
+        "institution",
+        "styles",
         "pedagogie",
         "ecole"
       ],

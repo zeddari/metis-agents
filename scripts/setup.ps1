@@ -51,6 +51,9 @@ if ($Plan.zero_local_install_required) {
       winget install --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements -e
     } elseif ($dep.id -eq "python3" -and -not (Get-Command python -ErrorAction SilentlyContinue) -and $HasWinget) {
       winget install --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements -e
+    } elseif ($dep.id -eq "hyperframes" -and (Get-Command npx -ErrorAction SilentlyContinue)) {
+      npx --yes hyperframes@0.8.186 --version | Out-Null
+      Write-Host "    ↳ HyperFrames 0.8.186 préchauffé dans le cache npm" -ForegroundColor Green
     } elseif ($dep.id -eq "ollama" -and -not (Get-Command ollama -ErrorAction SilentlyContinue) -and $HasWinget) {
       winget install --id Ollama.Ollama --accept-source-agreements --accept-package-agreements -e
     } elseif ($dep.id -eq "local-ocr" -and -not (Get-Command tesseract -ErrorAction SilentlyContinue) -and $HasWinget) {
@@ -93,6 +96,12 @@ if ($Tool -in @("all", "cursor")) {
   New-Item -ItemType Directory -Force -Path $CursorDir | Out-Null
   Set-Content -Path (Join-Path $CursorDir "mcp.json") -Value $ThinMcp -Encoding UTF8
   Write-Host "  ✔ Cursor MCP configuré (.cursor/mcp.json)" -ForegroundColor Green
+}
+
+if ($Tool -in @("all", "claude-code") -and (Get-Command claude -ErrorAction SilentlyContinue)) {
+  claude mcp remove metis-brain 2>$null | Out-Null
+  claude mcp add --transport http metis-brain "$CleanUrl/mcp" --header "Authorization: Bearer $ApiKey"
+  Write-Host "  ✔ Claude Code MCP configuré (metis-brain -> $CleanUrl/mcp)" -ForegroundColor Green
 }
 
 Write-Host "[4/4] Vérification finale (Metis Doctor)..." -ForegroundColor Yellow

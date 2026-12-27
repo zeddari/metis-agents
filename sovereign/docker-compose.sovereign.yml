@@ -8,6 +8,7 @@
 # Démarrage en 1 commande :
 #   METIS_API_KEY=mt_cab_VOTRE_CLE docker compose -f sovereign/docker-compose.sovereign.yml up -d
 #   docker exec -it metis-ollama ollama pull qwen2.5:7b
+#   docker exec -it metis-ollama ollama pull bge-m3
 
 services:
   ollama:
@@ -46,6 +47,9 @@ services:
       - ENABLE_SIGNUP=true
       - DEFAULT_LOCALE=fr-FR
       - CONTENT_EXTRACTION_ENGINE=tika
+      - RAG_EMBEDDING_ENGINE=ollama
+      - RAG_EMBEDDING_MODEL=bge-m3
+      - ENABLE_RAG_HYBRID_SEARCH=true
       - METIS_MCP_URL=${METIS_MCP_URL:-https://metis.axilog.ai/mcp}
       - METIS_API_KEY=${METIS_API_KEY:-}
     extra_hosts:
