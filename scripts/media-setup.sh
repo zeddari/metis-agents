@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Metis Media Studio (metis:media) — Fresh-PC Full Stack Installer (macOS / Linux)
-# Installs Node.js 22 LTS, Python 3.12, FFmpeg/FFprobe, warms HyperFrames 0.8.186,
+# Installs Node.js 22+, Python 3.12, FFmpeg/FFprobe, warms HyperFrames 0.8.186,
 # bootstraps tools/media/.venv (if inside metis-brain), and optionally wires Claude MCP.
 
 set -euo pipefail
 
+# Everything runs from main: with "curl ... | bash", a tool reading stdin would otherwise swallow the rest of the script.
+main() {
 API_KEY=""
 URL="https://metis.axilog.ai"
 SKIP_OPTIONAL="0"
@@ -37,64 +39,86 @@ install_pkg() {
   fi
 }
 
+NODE_MIN=22
+PYTHON_MIN_MINOR=11
+
+# Versions are read by running the tool: being on PATH is not enough.
+node_major() {
+  local v
+  v="$(node -v 2>/dev/null || true)"
+  v="${v#v}"
+  v="${v%%.*}"
+  [[ "$v" =~ ^[0-9]+$ ]] && echo "$v" || echo 0
+}
+
+python_ok() {
+  python3 -c "import sys; sys.exit(0 if sys.version_info >= (3, $PYTHON_MIN_MINOR) else 1)" >/dev/null 2>&1
+}
+
 # 1. Node.js 22+
-if ! command -v node >/dev/null 2>&1; then
+NODE_MAJOR="$(node_major)"
+if (( NODE_MAJOR < NODE_MIN )); then
+  if (( NODE_MAJOR > 0 )); then echo "[1/5] Node.js $NODE_MAJOR is too old: version $NODE_MIN or newer is required."; fi
   echo "[1/5] Installing Node.js 22..."
   if command -v brew >/dev/null 2>&1; then
-    brew install node@22 && brew link --overwrite --force node@22 || true
+    { brew install node@22 && brew link --overwrite --force node@22; } || true
   elif command -v apt-get >/dev/null 2>&1; then
-    curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-    sudo apt-get install -y nodejs
+    { curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y nodejs; } || true
   fi
-else
+  hash -r
+  NODE_MAJOR="$(node_major)"
+fi
+if (( NODE_MAJOR >= NODE_MIN )); then
   echo "[1/5] ✔ Node.js present: $(node -v)"
+else
+  echo "[1/5] ! Node.js $NODE_MIN+ is not active. Install it from https://nodejs.org (with nvm: nvm install $NODE_MIN), open a new terminal and run this installer again."
 fi
 
 # 2. Python 3.11+
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "[2/5] Installing Python 3.12..."
-  install_pkg "python@3.12" "python3 python3-venv python3-pip"
-else
+if ! python_ok; then
+  echo "[2/5] Installing Python..."
+  install_pkg "python@3.12" "python3 python3-venv python3-pip" || true
+  hash -r
+fi
+if python_ok; then
   echo "[2/5] ✔ Python present: $(python3 --version)"
+else
+  echo "[2/5] ! Python 3.$PYTHON_MIN_MINOR+ is not active as python3. Install Python 3.12, open a new terminal and run this installer again."
 fi
 
 # 3. FFmpeg
 if ! command -v ffmpeg >/dev/null 2>&1; then
   echo "[3/5] Installing FFmpeg..."
-  install_pkg "ffmpeg" "ffmpeg"
+  install_pkg "ffmpeg" "ffmpeg" || true
 else
   echo "[3/5] ✔ FFmpeg present"
 fi
 
 # 4. Warm HyperFrames
-if command -v npx >/dev/null 2>&1; then
+HYPERFRAMES_READY="0"
+if (( NODE_MAJOR >= NODE_MIN )); then
   echo "[4/5] Warming HyperFrames 0.8.186..."
-  npx --yes hyperframes@0.8.186 --version >/dev/null
+  if npx --yes hyperframes@0.8.186 --version >/dev/null; then HYPERFRAMES_READY="1"; fi
+fi
+if [[ "$HYPERFRAMES_READY" == "1" ]]; then
   echo "[4/5] ✔ HyperFrames 0.8.186 ready"
+else
+  echo "[4/5] ! HyperFrames 0.8.186 is not ready (it needs Node.js $NODE_MIN+ and access to npm)."
 fi
 
-# 5. Local Studio Engine Bootstrap (if inside metis-brain)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." 2>/dev/null && pwd || pwd)"
-if [[ -f "$REPO_ROOT/tools/media/pyproject.toml" ]]; then
-  echo "[5/5] Bootstrapping local Metis Media Studio engine (tools/media)..."
-  (
-    cd "$REPO_ROOT"
-    if [[ "$SKIP_OPTIONAL" == "1" ]]; then
-      node bin/metis.mjs media setup --yes --extras gemini
-    else
-      node bin/metis.mjs media setup --yes --extras "gemini,reframe,whisper,reference"
-    fi
-  )
-elif [[ -f "tools/media/pyproject.toml" ]]; then
-  echo "[5/5] Bootstrapping local Metis Media Studio engine (tools/media)..."
-  if [[ "$SKIP_OPTIONAL" == "1" ]]; then
-    node bin/metis.mjs media setup --yes --extras gemini
-  else
-    node bin/metis.mjs media setup --yes --extras "gemini,reframe,whisper,reference"
-  fi
-else
-  echo "[5/5] ✔ Thin-Client media runtime ready"
+# 5. Local Studio Engine Bootstrap (only inside metis-brain). There is no script file with "curl ... | bash".
+REPO_ROOT="$PWD"
+if [[ -f "${BASH_SOURCE[0]:-}" ]]; then REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; fi
+ENGINE_FOUND="0"
+ENGINE_READY="0"
+if [[ -f "$REPO_ROOT/tools/media/pyproject.toml" ]]; then ENGINE_FOUND="1"; fi
+if [[ "$ENGINE_FOUND" == "1" ]] && (( NODE_MAJOR >= NODE_MIN )); then
+  echo "[5/5] Metis video engine found (tools/media): installing it..."
+  ENGINE_EXTRAS="gemini,reframe,whisper,reference"
+  if [[ "$SKIP_OPTIONAL" == "1" ]]; then ENGINE_EXTRAS="gemini"; fi
+  if (cd "$REPO_ROOT" && node bin/metis.mjs media setup --yes --extras "$ENGINE_EXTRAS"); then ENGINE_READY="1"; fi
+elif [[ "$ENGINE_FOUND" == "0" ]]; then
+  echo "[5/5] Metis video engine not found on this computer: it is not part of this installer."
 fi
 
 CLEAN_URL="${URL%/}"
@@ -105,4 +129,24 @@ if [[ -n "$API_KEY" ]] && command -v claude >/dev/null 2>&1; then
 fi
 
 echo ""
-echo "✔ Metis Media (metis:media) fresh-PC setup complete!"
+MISSING=""
+if (( NODE_MAJOR < NODE_MIN )); then MISSING="$MISSING, Node.js $NODE_MIN+"; fi
+if ! python_ok; then MISSING="$MISSING, Python 3.$PYTHON_MIN_MINOR+"; fi
+if ! command -v ffmpeg >/dev/null 2>&1; then MISSING="$MISSING, FFmpeg"; fi
+if [[ "$HYPERFRAMES_READY" != "1" ]]; then MISSING="$MISSING, HyperFrames"; fi
+
+if [[ "$ENGINE_READY" == "1" ]]; then
+  echo "✔ Metis video engine installed. Check it with: node bin/metis.mjs media doctor"
+elif [[ -n "$MISSING" ]]; then
+  echo "✖ Setup incomplete. Missing: ${MISSING#, }"
+elif [[ "$ENGINE_FOUND" == "1" ]]; then
+  echo "✖ Prerequisites ready, but the Metis video engine setup failed (see the messages above)."
+else
+  echo "✔ Prerequisites ready."
+fi
+if [[ "$ENGINE_FOUND" == "0" ]]; then
+  echo "! The Metis video engine is NOT installed: this computer cannot render metis:media videos yet."
+fi
+}
+
+main "$@"

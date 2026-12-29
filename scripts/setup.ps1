@@ -39,6 +39,13 @@ Write-Host ("  ✔ Plan actif : " + $Plan.plan + " · Agents recrutés : " + ($P
 Write-Host ("  ✔ Sécurité   : skills_stored_locally = " + $Plan.skills_stored_locally + " (100 % protégés sur serveur)") -ForegroundColor Green
 
 Write-Host "[2/4] Installation sélective des outils locaux requis..." -ForegroundColor Yellow
+$NodeMin = 22
+$NodeMissing = $false
+# La version est lue en lançant node : sa présence dans le PATH ne suffit pas.
+function Get-NodeMajor {
+  try { if ("$(node -v)" -match '^v(\d+)') { return [int]$Matches[1] } } catch {}
+  return 0
+}
 if ($Plan.zero_local_install_required) {
   Write-Host "  ✔ Aucun logiciel lourd requis pour votre équipe (0 installation locale) !" -ForegroundColor Green
 } else {
@@ -47,8 +54,22 @@ if ($Plan.zero_local_install_required) {
     Write-Host ("  • Outil requis : " + $dep.name + " — " + $dep.reason) -ForegroundColor White
     if ($dep.id -eq "ffmpeg" -and -not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -and $HasWinget) {
       winget install --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements -e
-    } elseif ($dep.id -eq "node22" -and -not (Get-Command node -ErrorAction SilentlyContinue) -and $HasWinget) {
-      winget install --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements -e
+    } elseif ($dep.id -eq "node22") {
+      $NodeMajor = Get-NodeMajor
+      if ($NodeMajor -lt $NodeMin) {
+        if ($NodeMajor -gt 0) { Write-Host "    ! Node.js $NodeMajor est trop ancien : version $NodeMin ou plus récente requise." -ForegroundColor Yellow }
+        if ($HasWinget) {
+          winget install --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements -e
+          $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+          $NodeMajor = Get-NodeMajor
+        }
+      }
+      if ($NodeMajor -ge $NodeMin) {
+        Write-Host ("    ✔ Node.js " + (node -v)) -ForegroundColor Green
+      } else {
+        $NodeMissing = $true
+        Write-Warning "Node.js $NodeMin+ n'est pas actif. Installez-le depuis https://nodejs.org (avec nvm : nvm install $NodeMin, puis nvm use $NodeMin), puis relancez cet installeur dans un nouveau terminal."
+      }
     } elseif ($dep.id -eq "python3" -and -not (Get-Command python -ErrorAction SilentlyContinue) -and $HasWinget) {
       winget install --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements -e
     } elseif ($dep.id -eq "hyperframes" -and (Get-Command npx -ErrorAction SilentlyContinue)) {
@@ -99,7 +120,10 @@ if ($Tool -in @("all", "cursor")) {
 }
 
 if ($Tool -in @("all", "claude-code") -and (Get-Command claude -ErrorAction SilentlyContinue)) {
+  # Première installation : rien à supprimer, et PowerShell 5.1 prendrait ce message d'erreur pour un échec fatal.
+  $ErrorActionPreference = "Continue"
   claude mcp remove metis-brain 2>$null | Out-Null
+  $ErrorActionPreference = "Stop"
   claude mcp add --transport http metis-brain "$CleanUrl/mcp" --header "Authorization: Bearer $ApiKey"
   Write-Host "  ✔ Claude Code MCP configuré (metis-brain -> $CleanUrl/mcp)" -ForegroundColor Green
 }
@@ -111,4 +135,8 @@ if ($Sovereign) {
   Write-Host "  ✔ Mode Souverain activé       : lancez 'ollama pull qwen2.5:7b' pour l'inférence 100 % locale FR/AR." -ForegroundColor Cyan
 }
 Write-Host ""
-Write-Host "Tout est prêt ! Ouvrez Claude, ChatGPT, Antigravity ou Cursor et parlez à Metis Director." -ForegroundColor Green
+if ($NodeMissing) {
+  Write-Host "! Connecteur prêt, mais il manque Node.js $NodeMin+ : les outils locaux de vos agents ne fonctionneront pas encore." -ForegroundColor Yellow
+} else {
+  Write-Host "Tout est prêt ! Ouvrez Claude, ChatGPT, Antigravity ou Cursor et parlez à Metis Director." -ForegroundColor Green
+}
